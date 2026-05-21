@@ -1,0 +1,49 @@
+\begin{enumerate}[label=\alph*.]
+
+\item
+A worker $j$ cannot claim a wage $x_j > f(n) - f(n-1)$. If they did, the coalition of all $n-1$ remaining participants (the owner plus every other worker) could produce $f(n-1)$ on their own and would prefer to deviate.
+
+More formally, for the grand coalition to be stable, every sub-coalition must weakly prefer the proposed allocation. The coalition of all participants \emph{except} worker $j$ can produce $f(n-1)$, so the core requires:
+\[
+  \sum_{i \neq j} x_i \geq f(n-1).
+\]
+Since the grand coalition distributes exactly $f(n)$ in total, this gives:
+\[
+  x_j \leq f(n) - f(n-1) \quad \forall j. \tag{1}
+\]
+Combined with individual rationality $x_j \geq 0$ (a single worker without the owner's land produces nothing), the core satisfies:
+\[
+  0 \leq x_j \leq f(n) - f(n-1) \quad \forall j, \qquad \sum_{i=1}^{n} x_i = f(n).
+\]
+
+Condition~(1) is also \emph{sufficient} for all coalition constraints. Any coalition not containing the owner produces $0$, so it can never deviate profitably (all $x_j \geq 0$). For a coalition containing the owner but excluding $k \geq 2$ workers $j_1, \ldots, j_k$, stability requires $x_{j_1} + \cdots + x_{j_k} \leq f(n) - f(n-k)$. Since $f$ is concave ($f(k) - f(k-1)$ is strictly decreasing), we have:
+\[
+  f(n) - f(n-k) = \sum_{i=1}^{k}\bigl[f(n-i+1) - f(n-i)\bigr] \geq k\bigl(f(n) - f(n-1)\bigr),
+\]
+and condition~(1) gives $x_{j_1} + \cdots + x_{j_k} \leq k\bigl(f(n) - f(n-1)\bigr) \leq f(n) - f(n-k)$. \checkmark
+
+Condition~(1) therefore characterises the core of this game. Note that in all core allocations, the owner earns at least $f(1) \geq f(n) - f(n-1)$ (by concavity of $f$), so the owner always earns at least as much as any individual worker.
+
+\item
+Under the union rule, no worker will engage unless the entire workforce is hired. The only productive coalition is therefore the grand coalition $\{1, \ldots, n\}$. Any deviating coalition either lacks the owner (producing $0$) or lacks at least one worker who refuses to participate (again yielding $0$).
+
+Whatever the allocation $x$ satisfying $x_1 + \cdots + x_n = f(n)$, no sub-coalition can do better: there is always at least one player in any strict sub-coalition who would earn $0$ by deviating. The core is simply:
+\[
+  0 \leq x_j \leq f(n) \quad \forall j, \qquad \sum_{i=1}^{n} x_i = f(n).
+\]
+This is already far more favourable to the workers — the tight upper bound $f(n) - f(n-1)$ from~(a) disappears entirely. This is the economic rationale for the union (\emph{syndicat})!
+
+\setcounter{enumi}{3}
+
+\item
+Let $x_i = f(n)/n$ for all $i$. We show this uniform allocation lies in the core.
+
+Any coalition not containing the owner produces $0$, so it has no incentive to deviate since each $x_i = f(n)/n > 0$. Consider any coalition containing the owner and $k$ workers (of size $k+1 \leq n$). It can produce $f(k+1)$, while its members collectively receive $(k+1) \cdot f(n)/n$ under the uniform allocation. The coalition will not deviate provided:
+\[
+  (k+1) \cdot \frac{f(n)}{n} \geq f(k+1)
+  \iff
+  \frac{f(n)}{n} \geq \frac{f(k+1)}{k+1}.
+\]
+Since $f(k) - f(k-1)$ is strictly increasing, the average output per person $f(k)/k$ is also strictly increasing in $k$ (as given in the hint). Therefore $f(n)/n \geq f(k+1)/(k+1)$ for all $k + 1 \leq n$, which proves the inequality. The uniform allocation $x$ is thus in the core.
+
+\end{enumerate}
